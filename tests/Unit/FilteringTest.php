@@ -27,6 +27,7 @@ use Laravel\Nightwatch\Records\OutgoingRequest;
 use Laravel\Nightwatch\Records\Query;
 use Laravel\Nightwatch\Records\QueuedJob;
 use Laravel\Nightwatch\Records\Request;
+use Orchestra\Testbench\Attributes\WithEnv;
 use PHPUnit\Framework\Attributes\DataProvider;
 use RuntimeException;
 use Symfony\Component\Console\Input\StringInput;
@@ -576,6 +577,7 @@ class FilteringTest extends TestCase
         $ingest->assertLatestWrite('log:0.message', 'Hello');
     }
 
+    #[WithEnv('APP_URL', 'http://localhost')]
     public function test_ignore_prevents_dispatched_jobs_from_being_captured(): void
     {
         $ingest = $this->fakeIngest();
@@ -735,6 +737,7 @@ class FilteringTest extends TestCase
         $ingest->assertLatestWrite('exception:0.message', 'Error in query: select * from users where email = "***@***" or password = "***"');
     }
 
+    #[WithEnv('APP_URL', 'http://localhost')]
     public function test_it_can_redact_requests(): void
     {
         $ingest = $this->fakeIngest();
@@ -756,6 +759,23 @@ class FilteringTest extends TestCase
         $ingest->assertWrittenTimes(1);
         $ingest->assertLatestWrite('request:0.url', 'http://localhost/test/***@***?token=***');
         $ingest->assertLatestWrite('request:0.ip', '127.0.*.*');
+    }
+
+    public function test_it_redacts_the_exception_preview_with_the_exception_redaction_callbacks(): void
+    {
+        $ingest = $this->fakeIngest();
+        Nightwatch::redactExceptions(function (Exception $exception) {
+            $exception->message = str_replace('secret', '***', $exception->message);
+        });
+        Route::get('/users', function (): void {
+            throw new RuntimeException('Duplicate key: secret');
+        });
+
+        $this->get('/users')->assertServerError();
+
+        $ingest->assertWrittenTimes(2);
+        $ingest->assertWrite(0, 'exception:0.message', 'Duplicate key: ***');
+        $ingest->assertLatestWrite('request:0.exception_preview', 'Duplicate key: ***');
     }
 
     public function test_it_restores_context_sampling_state_when_ignoring(): void

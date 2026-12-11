@@ -1,6 +1,6 @@
 # Release Notes
 
-## [Unreleased](https://github.com/laravel/nightwatch/compare/v1.30.0...1.x)
+## [Unreleased](https://github.com/laravel/nightwatch/compare/v1.30.7...1.x)
 
 ## [v1.28.2](https://github.com/laravel/nightwatch/compare/v1.28.1...v1.28.2) - 2026-06-24
 
@@ -9,6 +9,86 @@
 * Revert "Capture and restore first trace on initial framework boot (#3… by [@timacdonald](https://github.com/timacdonald) in https://github.com/laravel/nightwatch/pull/386
 
 **Full Changelog**: https://github.com/laravel/nightwatch/compare/v1.28.1...v1.28.2
+
+## [v1.30.7](https://github.com/laravel/nightwatch/compare/v1.30.6...v1.30.7) - 2026-11-30
+
+### What's Changed
+
+* Bump the github-actions group with 2 updates by [@dependabot](https://github.com/dependabot)[bot] in https://github.com/laravel/nightwatch/pull/444
+* Bump the composer group in /agent with 5 updates by [@dependabot](https://github.com/dependabot)[bot] in https://github.com/laravel/nightwatch/pull/447
+* Bump docker/login-action from 4.6.0 to 4.7.0 in the github-actions group by [@dependabot](https://github.com/dependabot)[bot] in https://github.com/laravel/nightwatch/pull/448
+* Bump the github-actions group with 2 updates by [@dependabot](https://github.com/dependabot)[bot] in https://github.com/laravel/nightwatch/pull/450
+* Bump psr/http-message from 1.1 to 2.0 in /agent in the composer group across 1 directory by [@dependabot](https://github.com/dependabot)[bot] in https://github.com/laravel/nightwatch/pull/449
+* Stop reporting a previous job's user on later jobs by [@timacdonald](https://github.com/timacdonald) in https://github.com/laravel/nightwatch/pull/453
+* Apply exception redaction callbacks to the exception preview by [@timacdonald](https://github.com/timacdonald) in https://github.com/laravel/nightwatch/pull/454
+* Keep inherited STDOUT and STDERR blocking in the agent by [@jamesdangercarpenter](https://github.com/jamesdangercarpenter) in https://github.com/laravel/nightwatch/pull/457
+* Bump the github-actions group with 2 updates by [@dependabot](https://github.com/dependabot)[bot] in https://github.com/laravel/nightwatch/pull/456
+* Fix intermittent PHPUnit crash in prefer-lowest CI on PHP 8.4 by [@timacdonald](https://github.com/timacdonald) in https://github.com/laravel/nightwatch/pull/458
+* Bump the composer group across 1 directory with 2 updates by [@dependabot](https://github.com/dependabot)[bot] in https://github.com/laravel/nightwatch/pull/459
+* Fix changelog update step in release workflow by [@timacdonald](https://github.com/timacdonald) in https://github.com/laravel/nightwatch/pull/460
+
+**Full Changelog**: https://github.com/laravel/nightwatch/compare/v1.30.6...v1.30.7
+
+## [v1.30.6](https://github.com/laravel/nightwatch/compare/v1.30.5...v1.30.6) - 2026-10-27
+
+### What's Changed
+
+* Upgrade Alpine packages in the agent image for CVE-2026-111497 (brotli) by [@jamesdangercarpenter](https://github.com/jamesdangercarpenter) in https://github.com/laravel/nightwatch/pull/442
+* Treat all transmission failures as unrecoverable by [@timacdonald](https://github.com/timacdonald) in https://github.com/laravel/nightwatch/pull/443
+
+**Full Changelog**: https://github.com/laravel/nightwatch/compare/v1.30.5...v1.30.6
+
+## [v1.30.5](https://github.com/laravel/nightwatch/compare/v1.30.4...v1.30.5) - 2026-10-26
+
+### What's Changed
+
+* Bump actions/create-github-app-token from 3.2.0 to 3.3.0 in the github-actions group by [@dependabot](https://github.com/dependabot)[bot] in https://github.com/laravel/nightwatch/pull/438
+* Authenticate to Docker Hub with OIDC by [@jamesdangercarpenter](https://github.com/jamesdangercarpenter) in https://github.com/laravel/nightwatch/pull/441
+
+**Full Changelog**: https://github.com/laravel/nightwatch/compare/v1.30.4...v1.30.5
+
+## [v1.30.4](https://github.com/laravel/nightwatch/compare/v1.30.3...v1.30.4) - 2026-10-18
+
+### What's Changed
+
+* Bump the github-actions group with 2 updates by [@dependabot](https://github.com/dependabot)[bot] in https://github.com/laravel/nightwatch/pull/430
+* Fix CI warnings by [@timacdonald](https://github.com/timacdonald) in https://github.com/laravel/nightwatch/pull/433
+* Bump phpstan/phpstan from 2.2.13 to 2.2.14 in /agent in the composer group by [@dependabot](https://github.com/dependabot)[bot] in https://github.com/laravel/nightwatch/pull/429
+* Remove security policy in favor of the org-wide default by [@pushpak1300](https://github.com/pushpak1300) in https://github.com/laravel/nightwatch/pull/434
+* Bump phpstan/phpstan from 2.2.14 to 2.3.1 in /agent in the composer group by [@dependabot](https://github.com/dependabot)[bot] in https://github.com/laravel/nightwatch/pull/435
+* Bump shivammathur/setup-php from 2.37.2 to 2.40.0 in the github-actions group by [@dependabot](https://github.com/dependabot)[bot] in https://github.com/laravel/nightwatch/pull/436
+* Resolve server hostname at runtime instead of in config by [@timacdonald](https://github.com/timacdonald) in https://github.com/laravel/nightwatch/pull/437
+
+**Full Changelog**: https://github.com/laravel/nightwatch/compare/v1.30.3...v1.30.4
+
+## [v1.30.3](https://github.com/laravel/nightwatch/compare/v1.30.2...v1.30.3) - 2026-10-13
+
+### What's Changed
+
+* Improve redacted defaults by [@timacdonald](https://github.com/timacdonald) in https://github.com/laravel/nightwatch/pull/431
+* Verify payload token before version  by [@timacdonald](https://github.com/timacdonald) in https://github.com/laravel/nightwatch/pull/432
+
+**Full Changelog**: https://github.com/laravel/nightwatch/compare/v1.30.2...v1.30.3
+
+## [v1.30.2](https://github.com/laravel/nightwatch/compare/v1.30.1...v1.30.2) - 2026-09-18
+
+### What's Changed
+
+* Refresh expired token before ingesting by [@avosalmon](https://github.com/avosalmon) in https://github.com/laravel/nightwatch/pull/428
+
+**Full Changelog**: https://github.com/laravel/nightwatch/compare/v1.30.1...v1.30.2
+
+## [v1.30.1](https://github.com/laravel/nightwatch/compare/v1.30.0...v1.30.1) - 2026-09-16
+
+### What's Changed
+
+* Bump the github-actions group with 2 updates by [@dependabot](https://github.com/dependabot)[bot] in https://github.com/laravel/nightwatch/pull/421
+* Bump the composer group in /agent with 2 updates by [@dependabot](https://github.com/dependabot)[bot] in https://github.com/laravel/nightwatch/pull/424
+* Bump phpstan/phpstan from 2.2.9 to 2.2.12 in /agent in the composer group by [@dependabot](https://github.com/dependabot)[bot] in https://github.com/laravel/nightwatch/pull/425
+* Bump softprops/action-gh-release from 3.0.2 to 3.0.3 in the github-actions group by [@dependabot](https://github.com/dependabot)[bot] in https://github.com/laravel/nightwatch/pull/426
+* Bump the composer group in /agent with 2 updates by [@dependabot](https://github.com/dependabot)[bot] in https://github.com/laravel/nightwatch/pull/427
+
+**Full Changelog**: https://github.com/laravel/nightwatch/compare/v1.30.0...v1.30.1
 
 ## [v1.30.0](https://github.com/laravel/nightwatch/compare/v1.29.0...v1.30.0) - 2026-08-26
 
